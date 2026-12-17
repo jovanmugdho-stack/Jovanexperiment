@@ -4,357 +4,1690 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JOVAN AUDIO STUDIO</title>
+<meta name="theme-color" content="#080b11">
+<title>Tune With Jovan | Precision Guitar Tuner</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#080d16;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:25px;background:#0d1726;border-bottom:1px solid #263c50}
-header h1{color:#42d69b;letter-spacing:3px}
-header p{color:#8999ac;font-size:12px;margin-top:8px}
-.container{max-width:950px;margin:auto;padding:20px}
-.card{background:#101a29;border:1px solid #22364b;border-radius:14px;padding:20px;margin-bottom:18px}
-.card h2{font-size:17px;margin-bottom:18px;color:#48dda5}
-.uploads{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.upload-box{border:1px dashed #3c6570;background:#0c1522;border-radius:12px;padding:22px;text-align:center}
-.upload-box label{display:block;color:#4cdda5;margin-bottom:12px;font-weight:bold}
-input[type=file]{width:100%;font-size:12px;color:#aaa}
-.info{font-size:12px;color:#91a4b9;margin-top:12px;word-break:break-word}
-.preview{width:100%;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
-video{width:100%;height:100%;object-fit:contain}
-.placeholder{color:#70849a;font-size:14px}
-.control{margin:20px 0}
-.control label{display:block;color:#c7d4e1;font-size:13px;margin-bottom:10px}
-input[type=range]{width:100%;accent-color:#42d69b}
-select{width:100%;padding:12px;border-radius:8px;background:#0a1420;color:white;border:1px solid #344b60}
-.value{color:#42d69b;float:right}
-button{width:100%;padding:15px;border:none;border-radius:9px;background:#32c98e;color:#06150e;font-size:15px;font-weight:bold;cursor:pointer;margin-top:10px}
-button:disabled{opacity:.45;cursor:not-allowed}
-.secondary{background:#23384c;color:white}
-#status{text-align:center;color:#42d69b;margin:15px 0;font-size:13px;white-space:pre-wrap}
-progress{width:100%;height:9px;accent-color:#42d69b;display:none}
-audio{width:100%;margin-top:12px}
-small{color:#8395a9;line-height:1.6}
-@media(max-width:600px){.uploads{grid-template-columns:1fr}.container{padding:13px}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #080b11;
+  --panel: #10151f;
+  --panel2: #151b27;
+  --border: rgba(255,255,255,.075);
+  --text: #f4f7ff;
+  --muted: #8490a5;
+  --green: #00e6a1;
+  --cyan: #51d9ff;
+  --red: #ff5c75;
+  --yellow: #ffce65;
+  --radius: 22px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% -20%, #17263a 0%, transparent 50%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button, select {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button {
+  border: none;
+  color: inherit;
+}
+
+.app {
+  width: 100%;
+  max-width: 1150px;
+  margin: auto;
+  padding: 24px 22px 50px;
+}
+
+/* HEADER */
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -1.4px;
+}
+
+.logo span {
+  color: var(--green);
+}
+
+.logo-sub {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+  display: inline-block;
+}
+
+.live-dot.active {
+  background: var(--green);
+  box-shadow: 0 0 12px var(--green);
+}
+
+.status {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* TITLE */
+
+.hero {
+  text-align: center;
+  padding: 38px 0 24px;
+}
+
+.eyebrow {
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(30px, 5vw, 49px);
+  letter-spacing: -2px;
+  margin: 12px 0;
+}
+
+.hero h1 span {
+  color: var(--green);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 500px;
+  margin: auto;
+  line-height: 1.7;
+}
+
+/* LAYOUT */
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  gap: 20px;
+}
+
+.panel {
+  background: linear-gradient(145deg, #121925, #0e131c);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #aab5c8;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* GUITAR MODE */
+
+.mode-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 24px 0;
+}
+
+.mode-btn {
+  padding: 14px 8px;
+  border-radius: 13px;
+  background: #171e2a;
+  border: 1px solid transparent;
+  color: #8c98ab;
+  font-size: 12px;
+  transition: .25s;
+}
+
+.mode-btn.active {
+  color: var(--green);
+  border-color: rgba(0,230,161,.35);
+  background: rgba(0,230,161,.08);
+  box-shadow: inset 0 0 20px rgba(0,230,161,.03);
+}
+
+.mode-icon {
+  display: block;
+  font-size: 22px;
+  margin-bottom: 7px;
+}
+
+/* TUNING SELECT */
+
+.tuning-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.select-wrap select {
+  background: #1a2230;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 12px;
+  outline: none;
+}
+
+/* NOTE DISPLAY */
+
+.note-stage {
+  background:
+    radial-gradient(ellipse at center, rgba(0,230,161,.07), transparent 70%),
+    #0a0e15;
+  border: 1px solid rgba(255,255,255,.04);
+  border-radius: 18px;
+  padding: 30px 15px 20px;
+  margin-bottom: 22px;
+  text-align: center;
+  position: relative;
+}
+
+.note-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .16;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 25px 25px;
+  pointer-events: none;
+}
+
+.note-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 100px;
+  font-weight: 600;
+  letter-spacing: -8px;
+  line-height: 1;
+  position: relative;
+  color: #f3f7ff;
+  transition: color .2s;
+}
+
+.note-name.good {
+  color: var(--green);
+  text-shadow: 0 0 35px rgba(0,230,161,.2);
+}
+
+.note-name.bad {
+  color: var(--yellow);
+}
+
+.note-octave {
+  font-size: 20px;
+  letter-spacing: 0;
+  color: var(--muted);
+  vertical-align: top;
+  margin-left: 8px;
+}
+
+.frequency {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 21px;
+  color: var(--green);
+  margin-top: 12px;
+}
+
+.note-message {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 10px;
+  height: 17px;
+}
+
+/* TUNING METER */
+
+.meter {
+  margin: 15px 0 25px;
+  position: relative;
+}
+
+.meter-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.meter-track {
+  position: relative;
+  height: 9px;
+  border-radius: 10px;
+  background: linear-gradient(90deg,
+    #ff536c 0%,
+    #ffce65 25%,
+    #263441 47%,
+    #263441 53%,
+    #ffce65 75%,
+    #ff536c 100%);
+}
+
+.meter-center {
+  position: absolute;
+  width: 2px;
+  height: 22px;
+  left: 50%;
+  top: -7px;
+  background: #fff;
+  box-shadow: 0 0 8px white;
+}
+
+.needle {
+  position: absolute;
+  left: 50%;
+  top: -20px;
+  height: 40px;
+  width: 4px;
+  border-radius: 5px;
+  background: var(--green);
+  box-shadow: 0 0 15px rgba(0,230,161,.7);
+  transform: translateX(-50%);
+  transition: left .08s linear;
+}
+
+.meter-ticks {
+  display: flex;
+  justify-content: space-between;
+  color: #586376;
+  font-size: 10px;
+  margin-top: 13px;
+}
+
+/* STRINGS */
+
+.strings {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.strings.four {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.strings.five {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.string-btn {
+  position: relative;
+  height: 80px;
+  border-radius: 14px;
+  background: #171e2a;
+  border: 1px solid var(--border);
+  color: #a8b3c6;
+  transition: .2s;
+}
+
+.string-btn .s-note {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 26px;
+  display: block;
+  font-weight: 600;
+}
+
+.string-btn .s-hz {
+  display: block;
+  font-size: 10px;
+  margin-top: 6px;
+  color: #69768a;
+}
+
+.string-btn.active {
+  background: rgba(0,230,161,.1);
+  color: var(--green);
+  border-color: rgba(0,230,161,.5);
+}
+
+.string-btn.active .s-hz {
+  color: var(--green);
+}
+
+.string-btn.in-tune::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: var(--green);
+  border-radius: 50%;
+  top: 9px;
+  right: 9px;
+}
+
+/* RIGHT PANEL */
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.action-panel {
+  text-align: center;
+  padding: 28px 22px;
+}
+
+.mic-visual {
+  width: 88px;
+  height: 88px;
+  margin: 24px auto;
+  border-radius: 50%;
+  border: 1px solid rgba(0,230,161,.3);
+  background: rgba(0,230,161,.04);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.mic-visual::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(0,230,161,.12);
+  border-radius: 50%;
+}
+
+.mic-visual svg {
+  width: 34px;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.8;
+}
+
+.mic-visual.listening {
+  animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0,230,161,.18); }
+  70% { box-shadow: 0 0 0 20px rgba(0,230,161,0); }
+  100% { box-shadow: 0 0 0 0 rgba(0,230,161,0); }
+}
+
+.start-btn {
+  width: 100%;
+  padding: 16px;
+  background: var(--green);
+  color: #04130e;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 13px;
+  transition: .25s;
+}
+
+.start-btn:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 0 25px rgba(0,230,161,.16);
+}
+
+.start-btn.stop {
+  background: #252f3c;
+  color: white;
+}
+
+.helper {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 15px;
+}
+
+.quick-panel {
+  padding: 22px;
+}
+
+.quick-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  font-size: 12px;
+}
+
+.quick-item span:first-child {
+  color: var(--muted);
+}
+
+.quick-item span:last-child {
+  color: var(--green);
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* AUTO MODE */
+
+.auto-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0 0;
+  font-size: 12px;
+  color: #aab5c8;
+}
+
+.toggle {
+  width: 43px;
+  height: 24px;
+  border-radius: 20px;
+  background: #303948;
+  position: relative;
+  transition: .2s;
+}
+
+.toggle::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  transition: .2s;
+}
+
+.toggle.on {
+  background: var(--green);
+}
+
+.toggle.on::after {
+  left: 22px;
+  background: #05150f;
+}
+
+/* VISUALIZER */
+
+.visualizer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  gap: 4px;
+  margin: 20px 0 0;
+  overflow: hidden;
+}
+
+.visualizer i {
+  display: block;
+  width: 3px;
+  height: 5px;
+  border-radius: 10px;
+  background: var(--green);
+  opacity: .7;
+  transition: height .1s;
+}
+
+/* INFO */
+
+.info {
+  margin-top: 20px;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.info p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.info strong {
+  color: var(--text);
+}
+
+footer {
+  text-align: center;
+  padding: 35px 10px 0;
+  font-size: 11px;
+  color: #586376;
+}
+
+footer span {
+  color: var(--green);
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .action-panel {
+    grid-column: span 2;
+  }
+
+  .hero {
+    padding-top: 28px;
+  }
+
+  .app {
+    padding: 15px 13px 35px;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+
+  .note-name {
+    font-size: 80px;
+  }
+}
+
+@media(max-width: 430px) {
+  .side-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .action-panel {
+    grid-column: span 1;
+  }
+
+  .strings {
+    gap: 5px;
+  }
+
+  .string-btn {
+    height: 67px;
+    border-radius: 10px;
+  }
+
+  .string-btn .s-note {
+    font-size: 21px;
+  }
+
+  .string-btn .s-hz {
+    font-size: 9px;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .status {
+    font-size: 10px;
+  }
+}
 </style>
 </head>
 
 <body>
 
+<div class="app">
+
 <header>
-<h1>JOVAN AUDIO STUDIO</h1>
-<p>YOUR VIDEO. YOUR AUDIO. YOUR CREATION.</p>
+  <div>
+    <div class="logo">TUNE WITH <span>JOVAN.</span></div>
+    <div class="logo-sub">Precision instrument tuner</div>
+  </div>
+
+  <div class="header-right">
+    <span class="live-dot" id="liveDot"></span>
+    <span class="status" id="headerStatus">Ready to tune</span>
+  </div>
 </header>
 
-<div class="container">
+<section class="hero">
+  <div class="eyebrow">Studio precision · Real-time pitch</div>
+  <h1>Find your <span>perfect tone.</span></h1>
+  <p>A professional microphone-based tuner for acoustic, electric and bass guitar.</p>
+</section>
 
-<div class="card">
-<h2>01. Upload Your Files</h2>
-<div class="uploads">
+<div class="layout">
 
-<div class="upload-box">
-<label>🎬 VIDEO FILE</label>
-<input type="file" id="videoInput" accept="video/*">
-<div class="info" id="videoInfo">No video selected</div>
+<!-- MAIN TUNER -->
+
+<main class="panel">
+
+  <div class="panel-heading">
+    <span class="panel-title">Instrument</span>
+    <span class="panel-title" style="color:var(--green)">LIVE TUNER</span>
+  </div>
+
+  <div class="mode-switch">
+
+    <button class="mode-btn active" data-mode="acoustic">
+      <span class="mode-icon">♬</span>
+      Acoustic
+    </button>
+
+    <button class="mode-btn" data-mode="electric">
+      <span class="mode-icon">ϟ</span>
+      Electric / Lead
+    </button>
+
+    <button class="mode-btn" data-mode="bass">
+      <span class="mode-icon">𝄢</span>
+      Bass Guitar
+    </button>
+
+  </div>
+
+  <div class="tuning-row">
+    <span class="panel-title">Tuning preset</span>
+
+    <div class="select-wrap">
+      <select id="preset">
+        <option value="standard">Standard</option>
+        <option value="dropd">Drop D</option>
+        <option value="halfdown">Half Step Down</option>
+        <option value="openG">Open G</option>
+        <option value="dadgad">DADGAD</option>
+        <option value="bass4">Bass 4 String</option>
+        <option value="bass5">Bass 5 String</option>
+        <option value="bass6">Bass 6 String</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="note-stage">
+
+    <div class="panel-title">Detected note</div>
+
+    <div class="note-name" id="noteName">--</div>
+
+    <div class="frequency" id="frequency">-- Hz</div>
+
+    <div class="note-message" id="noteMessage">
+      Play a string to begin
+    </div>
+
+    <div class="meter">
+
+      <div class="meter-labels">
+        <span>♭ Flat</span>
+        <span>In Tune</span>
+        <span>Sharp ♯</span>
+      </div>
+
+      <div class="meter-track">
+        <div class="meter-center"></div>
+        <div class="needle" id="needle"></div>
+      </div>
+
+      <div class="meter-ticks">
+        <span>-50</span>
+        <span>-25</span>
+        <span>0</span>
+        <span>+25</span>
+        <span>+50 cents</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="panel-heading" style="margin-bottom:15px">
+    <span class="panel-title">Strings</span>
+    <span class="panel-title" id="stringCount">6 STRINGS</span>
+  </div>
+
+  <div class="strings" id="strings"></div>
+
+  <div class="auto-row">
+    <span>Auto string detection</span>
+    <button class="toggle on" id="autoToggle" aria-label="Toggle automatic string detection"></button>
+  </div>
+
+</main>
+
+<!-- SIDE PANEL -->
+
+<aside class="side-panel">
+
+  <div class="panel action-panel">
+
+    <div class="panel-title">Microphone</div>
+
+    <div class="mic-visual" id="micVisual">
+      <svg viewBox="0 0 24 24">
+        <rect x="9" y="3" width="6" height="12" rx="3"></rect>
+        <path d="M5 11a7 7 0 0 0 14 0"></path>
+        <path d="M12 18v3M8 21h8"></path>
+      </svg>
+    </div>
+
+    <div style="font-size:17px;font-weight:600;margin-bottom:8px">
+      Hear your instrument
+    </div>
+
+    <p class="helper" style="margin:0 0 20px">
+      Allow microphone access and play one string at a time.
+    </p>
+
+    <button class="start-btn" id="startBtn">
+      Start Tuning
+    </button>
+
+    <div class="visualizer" id="visualizer"></div>
+
+    <p class="helper" id="micHelp">
+      Use headphones only if they don't interfere with the mic. Reduce background noise for better detection.
+    </p>
+
+  </div>
+
+  <div class="panel quick-panel">
+
+    <div class="panel-title">Pitch information</div>
+
+    <div class="quick-item">
+      <span>Target note</span>
+      <span id="targetNote">E2</span>
+    </div>
+
+    <div class="quick-item">
+      <span>Target frequency</span>
+      <span id="targetHz">82.41 Hz</span>
+    </div>
+
+    <div class="quick-item">
+      <span>Pitch difference</span>
+      <span id="centsValue">0 cents</span>
+    </div>
+
+    <div class="quick-item">
+      <span>Accuracy</span>
+      <span id="accuracy">Waiting</span>
+    </div>
+
+    <div class="quick-item">
+      <span>Reference</span>
+      <span>A4 = 440 Hz</span>
+    </div>
+
+  </div>
+
+</aside>
+
 </div>
 
-<div class="upload-box">
-<label>🎵 AUDIO FILE</label>
-<input type="file" id="audioInput" accept="audio/*">
-<div class="info" id="audioInfo">No audio selected</div>
-</div>
+<div class="panel info">
 
-</div>
-</div>
+  <div>
+    <strong>How to tune</strong>
+    <p>Play a single string clearly. Let the note ring and watch the needle. Move the tuning peg slowly until the indicator reaches the center.</p>
+  </div>
 
-<div class="card">
-<h2>02. Video Preview</h2>
-<div class="preview">
-<video id="preview" controls playsinline></video>
-<div class="placeholder" id="placeholder">Upload a video to preview</div>
-</div>
-<audio id="audioPreview" controls></audio>
-</div>
-
-<div class="card">
-<h2>03. Video Duration Control</h2>
-
-<div class="control">
-<label>Audio Duration <span class="value" id="audioDuration">0 sec</span></label>
-<small>Your audio duration will remain fixed.</small>
-</div>
-
-<div class="control">
-<label>Video Start Time <span class="value" id="startValue">0 sec</span></label>
-<input type="range" id="startTime" min="0" max="0" value="0" step="0.1">
-</div>
-
-<div class="control">
-<label>Video Adjustment Mode</label>
-<select id="mode">
-<option value="loop">Loop Video (Repeat Automatically)</option>
-<option value="stretch">Stretch Video (Change Speed)</option>
-</select>
-</div>
-
-<div class="control">
-<label>Video Display Mode</label>
-<select id="fit">
-<option value="cover">Fill Screen (Crop)</option>
-<option value="contain">Fit Screen (No Crop)</option>
-</select>
-</div>
-
-<div class="control">
-<label>Export Resolution</label>
-<select id="resolution">
-<option value="1280:720">720p HD</option>
-<option value="1920:1080">1080p Full HD</option>
-</select>
-</div>
-
-<button class="secondary" id="previewBtn">▶ Preview Adjusted Video</button>
-</div>
-
-<div class="card">
-<h2>04. Export Final Video</h2>
-<small>Merge your video and audio into one MP4 file.</small>
-
-<button id="exportBtn" disabled>MERGE & EXPORT MP4</button>
-
-<progress id="progress" max="100" value="0"></progress>
-
-<div id="status">Upload your video and audio to begin.</div>
-
-<a id="downloadLink" style="display:none" download="JOVAN_FINAL_VIDEO.mp4">
-<button>⬇ DOWNLOAD FINAL VIDEO</button>
-</a>
-</div>
+  <div style="font-size:30px;color:var(--green)">⌁</div>
 
 </div>
 
-<script type="module">
+<footer>
+  Crafted with precision by <span>Jovan.</span><br><br>
+  Tune your sound. Find your frequency.
+</footer>
 
-import {FFmpeg} from "https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js";
-import {toBlobURL} from "https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/esm/index.js";
+</div>
 
-const $=id=>document.getElementById(id);
+<script>
+/* =====================================================
+   TUNE WITH JOVAN
+   REAL TIME GUITAR TUNER
+   YIN PITCH DETECTION
+===================================================== */
 
-const video=$("preview");
-const audio=$("audioPreview");
+const NOTES = [
+  "C", "C#", "D", "D#", "E",
+  "F", "F#", "G", "G#", "A",
+  "A#", "B"
+];
 
-let videoFile=null;
-let audioFile=null;
-let videoDuration=0;
-let audioDuration=0;
-let ffmpeg=null;
-let ready=false;
-let outputURL=null;
+const MODES = {
+  acoustic: {
+    standard: [40,45,50,55,59,64],
+    dropd:    [38,45,50,55,59,64],
+    halfdown: [39,44,49,54,58,63],
+    openG:    [38,43,50,55,59,62],
+    dadgad:   [38,45,50,55,57,62]
+  },
 
-function formatTime(s){
-return Number.isFinite(s)?s.toFixed(2)+" sec":"0 sec";
-}
+  electric: {
+    standard: [40,45,50,55,59,64],
+    dropd:    [38,45,50,55,59,64],
+    halfdown: [39,44,49,54,58,63],
+    openG:    [38,43,50,55,59,62],
+    dadgad:   [38,45,50,55,57,62]
+  },
 
-function updateButton(){
-$("exportBtn").disabled=!(videoFile&&audioFile);
-}
-
-$("videoInput").addEventListener("change",()=>{
-videoFile=$("videoInput").files[0];
-if(!videoFile)return;
-
-video.src=URL.createObjectURL(videoFile);
-$("placeholder").style.display="none";
-
-video.onloadedmetadata=()=>{
-videoDuration=video.duration;
-$("startTime").max=Math.max(0,videoDuration-0.1);
-$("videoInfo").textContent=videoFile.name+" | "+formatTime(videoDuration);
-$("startTime").value=0;
-$("startValue").textContent="0 sec";
+  bass: {
+    bass4: [28,33,38,43],
+    bass5: [23,28,33,38,43],
+    bass6: [23,28,33,38,43,48],
+    standard: [28,33,38,43],
+    dropd: [26,33,38,43],
+    halfdown: [27,32,37,42]
+  }
 };
 
-updateButton();
-});
-
-$("audioInput").addEventListener("change",()=>{
-audioFile=$("audioInput").files[0];
-if(!audioFile)return;
-
-audio.src=URL.createObjectURL(audioFile);
-
-audio.onloadedmetadata=()=>{
-audioDuration=audio.duration;
-$("audioInfo").textContent=audioFile.name+" | "+formatTime(audioDuration);
-$("audioDuration").textContent=formatTime(audioDuration);
+const modeNames = {
+  acoustic: "Acoustic Guitar",
+  electric: "Electric / Lead Guitar",
+  bass: "Bass Guitar"
 };
 
-updateButton();
+let mode = "acoustic";
+let preset = "standard";
+let selectedString = null;
+let autoMode = true;
+
+let audioContext = null;
+let analyser = null;
+let microphone = null;
+let stream = null;
+let running = false;
+
+let buffer = null;
+let downsampleBuffer = null;
+
+let currentFrequency = 0;
+let smoothedFrequency = 0;
+let lastNote = null;
+
+let rafId = null;
+let lastAnalysisTime = 0;
+
+const startBtn = document.getElementById("startBtn");
+const stringsEl = document.getElementById("strings");
+const presetEl = document.getElementById("preset");
+const noteNameEl = document.getElementById("noteName");
+const frequencyEl = document.getElementById("frequency");
+const needleEl = document.getElementById("needle");
+const noteMessageEl = document.getElementById("noteMessage");
+
+const targetNoteEl = document.getElementById("targetNote");
+const targetHzEl = document.getElementById("targetHz");
+const centsValueEl = document.getElementById("centsValue");
+const accuracyEl = document.getElementById("accuracy");
+
+const liveDot = document.getElementById("liveDot");
+const headerStatus = document.getElementById("headerStatus");
+const micVisual = document.getElementById("micVisual");
+
+/* VISUALIZER */
+
+const visualizer = document.getElementById("visualizer");
+
+for (let i = 0; i < 32; i++) {
+  const bar = document.createElement("i");
+  visualizer.appendChild(bar);
+}
+
+const bars = [...visualizer.children];
+
+/* MIDI TO FREQUENCY */
+
+function midiToFrequency(midi) {
+  return 440 * Math.pow(2, (midi - 69) / 12);
+}
+
+/* MIDI TO NOTE */
+
+function midiToNote(midi) {
+  const rounded = Math.round(midi);
+  const name = NOTES[((rounded % 12) + 12) % 12];
+  const octave = Math.floor(rounded / 12) - 1;
+
+  return {
+    name,
+    octave,
+    midi: rounded,
+    full: name + octave
+  };
+}
+
+/* FREQUENCY TO MIDI */
+
+function frequencyToMidi(freq) {
+  return 69 + 12 * Math.log2(freq / 440);
+}
+
+/* CENTS DIFFERENCE */
+
+function centsDifference(freq, target) {
+  return 1200 * Math.log2(freq / target);
+}
+
+/* GET ACTIVE STRINGS */
+
+function getActiveStrings() {
+  return MODES[mode][preset] || MODES[mode].standard;
+}
+
+/* STRING LABEL */
+
+function getStringData(midi) {
+  const note = midiToNote(midi);
+
+  return {
+    note: note.name,
+    octave: note.octave,
+    hz: midiToFrequency(midi),
+    full: note.full
+  };
+}
+
+/* BUILD STRING BUTTONS */
+
+function buildStrings() {
+
+  const active = getActiveStrings();
+
+  stringsEl.innerHTML = "";
+
+  stringsEl.className = "strings";
+
+  if (active.length === 4) {
+    stringsEl.classList.add("four");
+  }
+
+  if (active.length === 5) {
+    stringsEl.classList.add("five");
+  }
+
+  document.getElementById("stringCount").textContent =
+    active.length + " STRINGS";
+
+  active.forEach((midi, index) => {
+
+    const data = getStringData(midi);
+
+    const btn = document.createElement("button");
+
+    btn.className = "string-btn";
+
+    btn.innerHTML = `
+      <span class="s-note">${data.note}</span>
+      <span class="s-hz">${data.hz.toFixed(2)} Hz</span>
+    `;
+
+    btn.title = "Select " + data.full;
+
+    btn.addEventListener("click", () => {
+      selectedString = midi;
+      autoMode = false;
+
+      document.getElementById("autoToggle").classList.remove("on");
+
+      updateStringButtons();
+
+      updateTarget();
+    });
+
+    stringsEl.appendChild(btn);
+  });
+
+  updateStringButtons();
+  updateTarget();
+}
+
+/* UPDATE SELECTED STRING */
+
+function updateStringButtons() {
+
+  const active = getActiveStrings();
+
+  [...stringsEl.children].forEach((btn, i) => {
+
+    const midi = active[i];
+
+    btn.classList.toggle(
+      "active",
+      midi === selectedString
+    );
+  });
+}
+
+/* UPDATE TARGET */
+
+function updateTarget() {
+
+  const active = getActiveStrings();
+
+  if (selectedString === null) {
+    selectedString = active[active.length - 1];
+  }
+
+  const data = getStringData(selectedString);
+
+  targetNoteEl.textContent = data.full;
+
+  targetHzEl.textContent = data.hz.toFixed(2) + " Hz";
+
+  updateStringButtons();
+}
+
+/* CLOSEST STRING */
+
+function findClosestString(freq) {
+
+  const active = getActiveStrings();
+
+  let best = active[0];
+  let min = Infinity;
+
+  active.forEach(midi => {
+
+    const target = midiToFrequency(midi);
+
+    const cents = Math.abs(centsDifference(freq, target));
+
+    if (cents < min) {
+      min = cents;
+      best = midi;
+    }
+
+  });
+
+  return best;
+}
+
+/* AUTO TARGET */
+
+function autoTarget(freq) {
+
+  if (!autoMode || !freq) return;
+
+  const midi = findClosestString(freq);
+
+  const cents = Math.abs(
+    centsDifference(freq, midiToFrequency(midi))
+  );
+
+  /*
+    Avoid changing the target to an unrelated note
+    when the sound is far from any expected string.
+  */
+
+  if (cents < 100) {
+    selectedString = midi;
+    updateTarget();
+  }
+}
+
+/* CHANGE MODE */
+
+document.querySelectorAll(".mode-btn").forEach(btn => {
+
+  btn.addEventListener("click", () => {
+
+    mode = btn.dataset.mode;
+
+    document.querySelectorAll(".mode-btn").forEach(b => {
+      b.classList.remove("active");
+    });
+
+    btn.classList.add("active");
+
+    if (mode === "bass") {
+      preset = "bass4";
+    } else {
+      preset = "standard";
+    }
+
+    presetEl.value = preset;
+
+    selectedString = null;
+
+    buildStrings();
+
+    headerStatus.textContent = modeNames[mode];
+  });
+
 });
 
-$("startTime").addEventListener("input",e=>{
-$("startValue").textContent=formatTime(Number(e.target.value));
-});
+/* PRESET CHANGE */
 
-async function loadFFmpeg(){
+presetEl.addEventListener("change", () => {
 
-if(ready)return;
+  preset = presetEl.value;
 
-$("status").textContent="Loading processing engine...";
+  selectedString = null;
 
-ffmpeg=new FFmpeg();
-
-ffmpeg.on("progress",({progress})=>{
-$("progress").value=Math.min(100,Math.round(progress*100));
-});
-
-const base="https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd";
-
-await ffmpeg.load({
-coreURL:await toBlobURL(`${base}/ffmpeg-core.js`,"text/javascript"),
-wasmURL:await toBlobURL(`${base}/ffmpeg-core.wasm`,"application/wasm")
-});
-
-ready=true;
-}
-
-$("previewBtn").addEventListener("click",async()=>{
-
-if(!videoFile||!audioFile){
-alert("Upload both files first.");
-return;
-}
-
-const start=Number($("startTime").value);
-const mode=$("mode").value;
-
-video.pause();
-audio.pause();
-
-video.currentTime=start;
-audio.currentTime=0;
-video.loop=mode==="loop";
-video.muted=true;
-
-if(mode==="stretch"){
-video.playbackRate=(videoDuration-start)/audioDuration;
-}else{
-video.playbackRate=1;
-}
-
-try{
-await video.play();
-await audio.play();
-}catch(e){
-$("status").textContent="Press play to preview.";
-}
-
-audio.onended=()=>video.pause();
+  buildStrings();
 
 });
 
-$("exportBtn").addEventListener("click",async()=>{
+/* AUTO TOGGLE */
 
-if(!videoFile||!audioFile)return;
+document.getElementById("autoToggle").addEventListener("click", () => {
 
-const button=$("exportBtn");
-button.disabled=true;
-$("progress").style.display="block";
-$("progress").value=0;
-$("downloadLink").style.display="none";
+  autoMode = !autoMode;
 
-try{
+  document.getElementById("autoToggle")
+    .classList.toggle("on", autoMode);
 
-await loadFFmpeg();
+});
 
-const start=Number($("startTime").value);
-const mode=$("mode").value;
-const fit=$("fit").value;
-const resolution=$("resolution").value;
+/* START MICROPHONE */
 
-const videoName="source_video";
-const audioName="source_audio";
+startBtn.addEventListener("click", async () => {
 
-await ffmpeg.writeFile(videoName,new Uint8Array(await videoFile.arrayBuffer()));
-await ffmpeg.writeFile(audioName,new Uint8Array(await audioFile.arrayBuffer()));
+  if (running) {
+    stopTuner();
+    return;
+  }
 
-const remaining=videoDuration-start;
+  await startTuner();
 
-if(remaining<=0||audioDuration<=0){
-throw new Error("Invalid media duration.");
-}
+});
 
-let scaleFilter;
+/* START TUNER */
 
-if(fit==="cover"){
-scaleFilter=`scale=${resolution}:force_original_aspect_ratio=increase,crop=${resolution}`;
-}else{
-scaleFilter=`scale=${resolution}:force_original_aspect_ratio=decrease,pad=${resolution}:(ow-iw)/2:(oh-ih)/2:black`;
-}
+async function startTuner() {
 
-let videoFilter=scaleFilter;
+  try {
 
-if(mode==="stretch"){
-const factor=audioDuration/remaining;
-videoFilter=`setpts=${factor}*PTS,${scaleFilter}`;
-}
+    if (!navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia) {
 
-$("status").textContent="Rendering your video...";
+      throw new Error(
+        "Microphone access requires HTTPS or localhost."
+      );
+    }
 
-const args=[];
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: {
+        echoCancellation: false,
+        noiseSuppression: false,
+        autoGainControl: false
+      }
+    });
 
-if(mode==="loop"){
-args.push("-stream_loop","-1");
-}
+    audioContext = new (
+      window.AudioContext ||
+      window.webkitAudioContext
+    )();
 
-args.push(
-"-ss",String(start),
-"-i",videoName,
-"-i",audioName,
-"-map","0:v:0",
-"-map","1:a:0",
-"-vf",videoFilter,
-"-c:v","libx264",
-"-preset","ultrafast",
-"-pix_fmt","yuv420p",
-"-c:a","aac",
-"-b:a","192k",
-"-t",String(audioDuration),
-"-shortest",
-"-movflags","+faststart",
-"final_video.mp4"
-);
+    await audioContext.resume();
 
-const result=await ffmpeg.exec(args);
+    microphone = audioContext.createMediaStreamSource(stream);
 
-if(result!==0){
-throw new Error("FFmpeg export failed.");
-}
+    analyser = audioContext.createAnalyser();
 
-const data=await ffmpeg.readFile("final_video.mp4");
+    analyser.fftSize = 8192;
 
-const blob=new Blob([data],{type:"video/mp4"});
+    analyser.smoothingTimeConstant = 0;
 
-if(outputURL)URL.revokeObjectURL(outputURL);
+    microphone.connect(analyser);
 
-outputURL=URL.createObjectURL(blob);
+    buffer = new Float32Array(analyser.fftSize);
 
-$("downloadLink").href=outputURL;
-$("downloadLink").style.display="block";
+    downsampleBuffer = new Float32Array(2048);
 
-$("status").textContent="Your video is ready! ✓";
-$("progress").value=100;
+    running = true;
 
-}catch(error){
+    startBtn.textContent = "Stop Tuning";
 
-console.error(error);
-$("status").textContent="Error: "+error.message;
+    startBtn.classList.add("stop");
 
-}finally{
+    micVisual.classList.add("listening");
 
-button.disabled=false;
+    liveDot.classList.add("active");
+
+    headerStatus.textContent = "Listening";
+
+    noteMessageEl.textContent = "Play a single string";
+
+    rafId = requestAnimationFrame(loop);
+
+  } catch (error) {
+
+    console.error(error);
+
+    noteMessageEl.textContent = error.message;
+
+    headerStatus.textContent = "Microphone unavailable";
+
+    document.getElementById("micHelp").textContent =
+      "Allow microphone access in your browser. Use HTTPS or localhost.";
+
+  }
 
 }
+
+/* STOP TUNER */
+
+function stopTuner() {
+
+  running = false;
+
+  if (rafId) {
+    cancelAnimationFrame(rafId);
+  }
+
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+  }
+
+  if (audioContext) {
+    audioContext.close();
+  }
+
+  stream = null;
+  audioContext = null;
+  analyser = null;
+  microphone = null;
+
+  startBtn.textContent = "Start Tuning";
+
+  startBtn.classList.remove("stop");
+
+  micVisual.classList.remove("listening");
+
+  liveDot.classList.remove("active");
+
+  headerStatus.textContent = "Ready to tune";
+
+  bars.forEach(bar => {
+    bar.style.height = "5px";
+  });
+
+}
+
+/* MAIN LOOP */
+
+function loop(time) {
+
+  if (!running) return;
+
+  if (time - lastAnalysisTime > 65) {
+
+    lastAnalysisTime = time;
+
+    analyser.getFloatTimeDomainData(buffer);
+
+    updateVisualizer(buffer);
+
+    const rms = calculateRMS(buffer);
+
+    if (rms > 0.004) {
+
+      const freq = detectPitchYIN(buffer, audioContext.sampleRate);
+
+      if (freq > 0 && freq < 1200) {
+
+        if (!smoothedFrequency) {
+          smoothedFrequency = freq;
+        } else {
+          smoothedFrequency =
+            smoothedFrequency * 0.72 +
+            freq * 0.28;
+        }
+
+        currentFrequency = smoothedFrequency;
+
+        autoTarget(currentFrequency);
+
+        updateDisplay(currentFrequency);
+
+      }
+
+    } else {
+
+      noteMessageEl.textContent = "Waiting for string";
+
+    accuracyEl.textContent = "Waiting";
+
+    }
+
+  }
+
+  rafId = requestAnimationFrame(loop);
+
+}
+
+/* RMS */
+
+function calculateRMS(data) {
+
+  let sum = 0;
+
+  for (let i = 0; i < data.length; i++) {
+    sum += data[i] * data[i];
+  }
+
+  return Math.sqrt(sum / data.length);
+
+}
+
+/* VISUALIZER */
+
+function updateVisualizer(data) {
+
+  const step = Math.floor(data.length / bars.length);
+
+  bars.forEach((bar, i) => {
+
+    const sample = data[i * step];
+
+    const height = Math.min(
+      40,
+      Math.max(5, Math.abs(sample) * 180)
+    );
+
+    bar.style.height = height + "px";
+
+  });
+
+}
+
+/* =====================================================
+   YIN PITCH DETECTION
+   DIFFERENCE FUNCTION + CMND + THRESHOLD
+===================================================== */
+
+function detectPitchYIN(input, sampleRate) {
+
+  /*
+    Downsample by 4.
+    This reduces computation while preserving
+    useful guitar and bass pitch information.
+  */
+
+  const factor = 4;
+
+  const size = 2048;
+
+  const data = downsampleBuffer;
+
+  for (let i = 0; i < size; i++) {
+
+    const index = i * factor;
+
+    data[i] = (
+      input[index] +
+      input[index + 1] +
+      input[index + 2] +
+      input[index + 3]
+    ) / 4;
+
+  }
+
+  const sr = sampleRate / factor;
+
+  const minFreq = 30;
+  const maxFreq = 1000;
+
+  const minLag = Math.floor(sr / maxFreq);
+  const maxLag = Math.floor(sr / minFreq);
+
+  const yin = new Float32Array(maxLag + 1);
+
+  /* DIFFERENCE FUNCTION */
+
+  for (let tau = minLag; tau <= maxLag; tau++) {
+
+    let difference = 0;
+
+    for (let i = 0; i < size - maxLag; i++) {
+
+      const delta = data[i] - data[i + tau];
+
+      difference += delta * delta;
+
+    }
+
+    yin[tau] = difference;
+
+  }
+
+  /* CUMULATIVE MEAN NORMALIZED DIFFERENCE */
+
+  yin[0] = 1;
+
+  let runningSum = 0;
+
+  for (let tau = 1; tau <= maxLag; tau++) {
+
+    runningSum += yin[tau];
+
+    yin[tau] = runningSum
+      ? yin[tau] * tau / runningSum
+      : 1;
+
+  }
+
+  /* THRESHOLD SEARCH */
+
+  const threshold = 0.12;
+
+  let tauEstimate = -1;
+
+  for (let tau = minLag; tau <= maxLag; tau++) {
+
+    if (yin[tau] < threshold) {
+
+      while (
+        tau + 1 <= maxLag &&
+        yin[tau + 1] < yin[tau]
+      ) {
+        tau++;
+      }
+
+      tauEstimate = tau;
+
+      break;
+
+    }
+
+  }
+
+  if (tauEstimate === -1) {
+
+    let best = threshold;
+
+    for (let tau = minLag; tau <= maxLag; tau++) {
+
+      if (yin[tau] < best) {
+
+        best = yin[tau];
+
+        tauEstimate = tau;
+
+      }
+
+    }
+
+  }
+
+  if (tauEstimate === -1) return -1;
+
+  /* PARABOLIC INTERPOLATION */
+
+  const x0 = tauEstimate > 1
+    ? tauEstimate - 1
+    : tauEstimate;
+
+  const x2 = tauEstimate < maxLag
+    ? tauEstimate + 1
+    : tauEstimate;
+
+  let betterTau = tauEstimate;
+
+  if (x0 !== tauEstimate && x2 !== tauEstimate) {
+
+    const s0 = yin[x0];
+    const s1 = yin[tauEstimate];
+    const s2 = yin[x2];
+
+    const denominator = 2 * (2 * s1 - s2 - s0);
+
+    if (denominator !== 0) {
+
+      betterTau += (s2 - s0) / denominator;
+
+    }
+
+  }
+
+  const frequency = sr / betterTau;
+
+  /*
+    Reject weak estimates that may come from
+    background noise or unstable harmonics.
+  */
+
+  if (!Number.isFinite(frequency)) return -1;
+
+  return frequency;
+
+}
+
+/* UPDATE UI */
+
+function updateDisplay(freq) {
+
+  const midiFloat = frequencyToMidi(freq);
+
+  const detected = midiToNote(midiFloat);
+
+  const target = midiToFrequency(selectedString);
+
+  const cents = centsDifference(freq, target);
+
+  const absCents = Math.abs(cents);
+
+  noteNameEl.innerHTML =
+    detected.name +
+    '<span class="note-octave">' +
+    detected.octave +
+    '</span>';
+
+  frequencyEl.textContent = freq.toFixed(2) + " Hz";
+
+  centsValueEl.textContent =
+    (cents > 0 ? "+" : "") +
+    cents.toFixed(1) +
+    " cents";
+
+  /* LIMIT NEEDLE TO METER RANGE */
+
+  const clamped = Math.max(-50, Math.min(50, cents));
+
+  const position = 50 + clamped;
+
+  needleEl.style.left = position + "%";
+
+  /* COLOR STATE */
+
+  if (absCents <= 5) {
+
+    noteNameEl.className = "note-name good";
+
+    noteMessageEl.textContent = "Perfectly in tune";
+
+    accuracyEl.textContent = "Excellent";
+
+  } else if (absCents <= 15) {
+
+    noteNameEl.className = "note-name bad";
+
+    noteMessageEl.textContent =
+      cents < 0 ? "Tune slightly higher ↑" :
+      "Tune slightly lower ↓";
+
+    accuracyEl.textContent = "Very close";
+
+  } else {
+
+    noteNameEl.className = "note-name";
+
+    noteMessageEl.textContent =
+      cents < 0 ? "Pitch too low · Tune up" :
+      "Pitch too high · Tune down";
+
+    accuracyEl.textContent = "Adjust tuning";
+
+  }
+
+  lastNote = detected.full;
+
+  updateStringButtons();
+
+}
+
+/* INIT */
+
+buildStrings();
+
+headerStatus.textContent = "Ready to tune";
+
+/* CLEANUP */
+
+window.addEventListener("pagehide", () => {
+
+  if (running) {
+    stopTuner();
+  }
 
 });
 
